@@ -206,14 +206,14 @@
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // HALKAN KU BEDDEL XOGTAADA FIREBASE CONFIG
   const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyAZnmYiciClXTL8QDXtlflSTH-IRC4ZSHw",
+    authDomain: "pubg-uc-store-67663.firebaseapp.com",
+    projectId: "pubg-uc-store-67663",
+    storageBucket: "pubg-uc-store-67663.firebasestorage.app",
+    messagingSenderId: "182709350685",
+    appId: "1:182709350685:web:16d576f8114d6cc0a631f4",
+    measurementId: "G-SQEZWZ45FF"
   };
 
   const app = initializeApp(firebaseConfig);
@@ -224,14 +224,12 @@
   let currentUser = null;
   let selectedProduct = null;
 
-  // UI Elements
   const authSection = document.getElementById("auth-section");
   const storeSection = document.getElementById("store-section");
   const userBar = document.getElementById("user-bar");
   const userEmailEl = document.getElementById("user-email");
   const authMsg = document.getElementById("auth-msg");
 
-  // Auth State Listener
   onAuthStateChanged(auth, (user) => {
     currentUser = user;
     if (user) {
@@ -248,7 +246,6 @@
     }
   });
 
-  // Google Login
   document.getElementById("google-btn").onclick = async () => {
     authMsg.textContent = "";
     try {
@@ -258,7 +255,6 @@
     }
   };
 
-  // Email Login
   document.getElementById("login-btn").onclick = async () => {
     authMsg.textContent = "";
     const email = document.getElementById("email-input").value.trim();
@@ -270,7 +266,6 @@
     }
   };
 
-  // Email Register
   document.getElementById("register-btn").onclick = async () => {
     authMsg.textContent = "";
     const email = document.getElementById("email-input").value.trim();
@@ -282,10 +277,8 @@
     }
   };
 
-  // Logout
   document.getElementById("logout-btn").onclick = () => signOut(auth);
 
-  // Load Products from Firestore
   async function loadProducts() {
     const grid = document.getElementById("products-grid");
     const status = document.getElementById("products-status");
@@ -320,7 +313,6 @@
     }
   }
 
-  // Submit Order
   document.getElementById("order-btn").onclick = async () => {
     const orderMsg = document.getElementById("order-msg");
     const playerId = document.getElementById("player-id").value.trim();
@@ -363,7 +355,6 @@
     }
   };
 
-  // Load Customer's Orders
   async function loadMyOrders() {
     const listEl = document.getElementById("my-orders-list");
     try {
@@ -395,3 +386,4 @@
 
 </body>
 </html>
+
