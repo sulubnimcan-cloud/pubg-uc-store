@@ -1,389 +1,606 @@
 <!DOCTYPE html>
 <html lang="so">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PUBG Mobile UC Store</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUBG UC STORE</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0b1120;
-      color: #f8fafc;
-      margin: 0;
-      padding: 16px;
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #facc15;
+      --accent-dark: #ca8a04;
+      --border: #334155;
+      --danger: #f87171;
+      --success: #4ade80;
     }
-    .container { max-width: 850px; margin: auto; }
-    header {
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 110px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .header-box {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #1e293b;
-      padding: 14px 20px;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      margin-bottom: 20px;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 10px;
     }
-    header h1 { margin: 0; font-size: 1.3rem; color: #facc15; }
-    .user-bar { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
-    .btn {
-      background: #facc15;
-      color: #0f172a;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 0.95rem;
+
+    .brand {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      margin: 0;
     }
-    .btn:hover { background: #eab308; }
-    .btn-secondary { background: #334155; color: #f8fafc; }
-    .btn-secondary:hover { background: #475569; }
-    .btn-google {
-      background: #ffffff;
-      color: #111827;
-      width: 100%;
-      margin-bottom: 12px;
+
+    .user-info {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
-    .box {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
     }
-    .auth-box { max-width: 400px; margin: 30px auto; }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
     input, select {
       width: 100%;
-      padding: 12px;
-      margin: 8px 0 14px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
       font-size: 1rem;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 15px;
+
+    input::placeholder {
+      color: #94a3b8;
+      opacity: 1;
     }
-    .card {
-      background: #0f172a;
-      border: 2px solid #334155;
+
+    button {
+      width: 100%;
+      padding: 12px 16px;
       border-radius: 10px;
-      padding: 16px;
-      text-align: center;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: opacity 0.15s ease;
     }
-    .card:hover, .card.selected {
-      border-color: #facc15;
-      background: #172033;
+
+    button:hover {
+      opacity: 0.92;
     }
-    .uc-amount { font-size: 1.3rem; font-weight: bold; color: #facc15; }
-    .price { font-size: 1.05rem; margin-top: 6px; color: #38bdf8; font-weight: bold; }
-    .order-item {
-      background: #0f172a;
-      border: 1px solid #334155;
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-google {
+      background: #ffffff;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      margin-top: 12px;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+      margin-top: 10px;
+    }
+
+    .btn-small {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      background: #334155;
+      color: var(--text);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .row-2 button {
+      margin-top: 0;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 18px 0;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pkg-btn {
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      text-align: left;
       padding: 12px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      border-radius: 12px;
+    }
+
+    .pkg-btn.selected {
+      border-color: var(--accent);
+      background: #172554;
+    }
+
+    .pkg-amount {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+
+    .pkg-price {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .hint-box {
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px dashed var(--accent);
+      color: var(--muted);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 14px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      word-break: break-word;
+    }
+
+    .success-msg {
+      color: var(--success);
+      font-size: 0.92rem;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .muted-note {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #recaptcha-container {
+      margin-top: 10px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      justify-content: center;
     }
-    .badge {
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-    .pending { background: #854d0e; color: #fef08a; }
-    .completed { background: #166534; color: #bbf7d0; }
-    .hidden { display: none; }
-    .msg { color: #38bdf8; font-size: 0.9rem; margin-top: 10px; }
-    .err { color: #f87171; font-size: 0.9rem; margin-top: 10px; }
   </style>
 </head>
 <body>
-
-<div class="container">
-  <header>
-    <h1>PUBG UC STORE</h1>
-    <div id="user-bar" class="user-bar hidden">
-      <span id="user-email"></span>
-      <button id="logout-btn" class="btn btn-secondary">Ka bax</button>
-    </div>
-  </header>
-
-  <!-- QAYBTA 1: LOGIN & REGISTER -->
-  <div id="auth-section" class="box auth-box">
-    <h2 style="margin-top:0; text-align:center;">Soo Gal / Is-diiwaangeli</h2>
-    <button id="google-btn" class="btn btn-google">Ku soo gal Google</button>
-    <hr style="border-color:#334155; margin:16px 0;">
-    <label>Email-kaaga</label>
-    <input type="email" id="email-input" placeholder="tusaale@gmail.com">
-    <label>Password (ugu yaraan 6 xaraf)</label>
-    <input type="password" id="password-input" placeholder="********">
-    <div style="display:flex; gap:10px;">
-      <button id="login-btn" class="btn" style="flex:1;">Soo Gal</button>
-      <button id="register-btn" class="btn btn-secondary" style="flex:1;">Akoon Samee</button>
-    </div>
-    <div id="auth-msg" class="err"></div>
-  </div>
-
-  <!-- QAYBTA 2: STORE-KA IYO DALABKA -->
-  <div id="store-section" class="hidden">
-    <div class="box">
-      <h2 style="margin-top:0;">1. Dooro Xirmada UC</h2>
-      <p id="products-status" class="msg">Waxaa la soo dejinayaa xirmooyinka...</p>
-      <div id="products-grid" class="grid"></div>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="card header-box">
+      <h1 class="brand">PUBG UC STORE</h1>
+      <div id="userBar" class="user-info hidden">
+        <span id="userLabel"></span>
+        <button id="logoutBtn" class="btn-small" type="button">Ka bax</button>
+      </div>
     </div>
 
-    <div class="box">
-      <h2 style="margin-top:0;">2. Dhammaystir Dalabkaaga</h2>
-      <p id="selected-summary" style="color:#facc15; font-weight:bold;">Fadlan kor ka dooro xirmo UC ah.</p>
+    <!-- AUTH SECTION -->
+    <div id="authSection" class="card">
+      <h2>Soo Gal / Is-diiwaangeli</h2>
 
-      <label>PUBG Player ID (Tusaale: 5123456789)</label>
-      <input type="number" id="player-id" placeholder="Geli Player ID-gaaga">
+      <button id="googleLoginBtn" class="btn-google" type="button">
+        Ku soo gal Google
+      </button>
 
-      <label>Habka Lacag-bixinta</label>
-      <select id="payment-method">
-        <option value="ZAAD">ZAAD (Telesom)</option>
-        <option value="eDahab">eDahab (Somtel)</option>
-        <option value="EVC Plus">EVC Plus (Hormuud)</option>
-      </select>
+      <hr class="divider" />
 
-      <label>Lambarka aad lacagta ka soo dirtay</label>
-      <input type="tel" id="sender-phone" placeholder="Tusaale: 0634000000">
+      <!-- EMAIL / PASSWORD -->
+      <label for="emailInput">Email-kaaga</label>
+      <input id="emailInput" type="email" placeholder="tusaale@gmail.com" autocomplete="email" />
 
-      <div style="background:#0f172a; padding:12px; border-radius:8px; margin-bottom:14px; font-size:0.9rem; border:1px dashed #facc15;">
-        <strong>Tilmaanta Lacag-bixinta:</strong> Lacagta ku soo dir lambarka ganacsiga <strong>063-XXXXXXX</strong> (ama eDahab <strong>065-XXXXXXX</strong>), kadibna guji badhanka hoose.
+      <label for="passwordInput">Password (ugu yaraan 6 xaraf)</label>
+      <input id="passwordInput" type="password" placeholder="••••••••" autocomplete="current-password" />
+
+      <div class="row-2">
+        <button id="emailLoginBtn" class="btn-primary" type="button">Soo Gal</button>
+        <button id="emailSignupBtn" class="btn-secondary" type="button">Akoon Samee</button>
       </div>
 
-      <button id="order-btn" class="btn" style="width:100%; font-size:1.05rem;">Dir Dalabka UC</button>
-      <div id="order-msg" class="msg"></div>
+      <hr class="divider" />
+
+      <!-- PHONE / OTP -->
+      <h2>Ama Ku Soo Gal Lambarka Taleefanka</h2>
+      <label for="phoneInput">Lambarka (la soco furaha dalka, tusaale: +252634000000)</label>
+      <input id="phoneInput" type="tel" placeholder="+252634000000" autocomplete="tel" />
+
+      <div id="recaptcha-container"></div>
+
+      <button id="sendOtpBtn" class="btn-secondary" type="button">Dir Koodka Xaqiijinta (SMS)</button>
+
+      <div id="otpBox" class="hidden">
+        <label for="otpInput">Geli koodka 6-da god ah ee laguu soo diray</label>
+        <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+        <button id="verifyOtpBtn" class="btn-primary" type="button">Xaqiiji oo Soo Gal</button>
+      </div>
+
+      <p id="authStatus" class="error-msg"></p>
     </div>
 
-    <!-- QAYBTA 3: DALABYADA MACMIILKA -->
-    <div class="box">
-      <h2 style="margin-top:0;">Dalabyadayda (My Orders)</h2>
-      <div id="my-orders-list">Weli wax dalab ah ma aadan samayn.</div>
+    <!-- STORE SECTION -->
+    <div id="storeSection" class="hidden">
+      <div class="card">
+        <h2>1. Dooro Xirmada UC</h2>
+        <div id="packagesList" class="packages-grid"></div>
+        <p id="packagesStatus" class="muted-note"></p>
+      </div>
+
+      <div class="card">
+        <h2>2. Dhammaystir Dalabkaaga</h2>
+        <p id="selectedPkgText" class="success-msg">Fadlan kor ka dooro xirmo UC ah.</p>
+
+        <label for="playerIdInput">PUBG Player ID (Tusaale: 5123456789)</label>
+        <input id="playerIdInput" type="text" inputmode="numeric" placeholder="5123456789" />
+
+        <label for="paymentMethodSelect">Habka Lacag-bixinta</label>
+        <select id="paymentMethodSelect">
+          <option value="ZAAD (Telesom)">ZAAD (Telesom)</option>
+          <option value="eDahab (Somtel)">eDahab (Somtel)</option>
+          <option value="EVC Plus">EVC Plus</option>
+          <option value="Sahal">Sahal</option>
+        </select>
+
+        <label for="payerPhoneInput">Lambarka aad lacagta ka soo dirtay</label>
+        <input id="payerPhoneInput" type="tel" inputmode="tel" placeholder="639154126" />
+
+        <div class="hint-box">
+          <strong>Tilmaanta Lacag-bixinta:</strong> Lacagta ku soo dir lambarka ganacsiga
+          <strong>063-XXXXXXX</strong> (ama eDahab <strong>065-XXXXXXX</strong>), kadibna guji
+          badhanka hoose.
+        </div>
+
+        <button id="submitOrderBtn" class="btn-primary" type="button">Dir Dalabka UC</button>
+        <p id="orderStatus" class="muted-note"></p>
+      </div>
     </div>
   </div>
-</div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import {
-    getAuth,
-    onAuthStateChanged,
-    signInWithEmailAndPassword,
-    createUserWithEmailAndPassword,
-    GoogleAuthProvider,
-    signInWithPopup,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import {
-    getFirestore,
-    collection,
-    getDocs,
-    addDoc,
-    query,
-    where,
-    orderBy,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      RecaptchaVerifier,
+      signInWithPhoneNumber,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAZnmYiciClXTL8QDXtlflSTH-IRC4ZSHw",
-    authDomain: "pubg-uc-store-67663.firebaseapp.com",
-    projectId: "pubg-uc-store-67663",
-    storageBucket: "pubg-uc-store-67663.firebasestorage.app",
-    messagingSenderId: "182709350685",
-    appId: "1:182709350685:web:16d576f8114d6cc0a631f4",
-    measurementId: "G-SQEZWZ45FF"
-  };
+    const firebaseConfig = {
+      apiKey: "AIzaSyD-EXAMPLE-REPLACE-IF-NEEDED",
+      authDomain: "pubg-uc-store-67663.firebaseapp.com",
+      projectId: "pubg-uc-store-67663",
+      storageBucket: "pubg-uc-store-67663.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:0000000000000000"
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const googleProvider = new GoogleAuthProvider();
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-  let currentUser = null;
-  let selectedProduct = null;
+    const fallbackPackages = [
+      { id: "60-uc", name: "60 UC", price: "$0.99" },
+      { id: "180-uc", name: "180 UC", price: "$2.99" },
+      { id: "325-uc", name: "325 UC", price: "$4.99" },
+      { id: "660-uc", name: "660 UC", price: "$9.99" },
+      { id: "1800-uc", name: "1,800 UC", price: "$24.99" },
+      { id: "3850-uc", name: "3,850 UC", price: "$49.99" }
+    ];
 
-  const authSection = document.getElementById("auth-section");
-  const storeSection = document.getElementById("store-section");
-  const userBar = document.getElementById("user-bar");
-  const userEmailEl = document.getElementById("user-email");
-  const authMsg = document.getElementById("auth-msg");
+    let selectedPackage = null;
+    let confirmationResultObj = null;
 
-  onAuthStateChanged(auth, (user) => {
-    currentUser = user;
-    if (user) {
-      authSection.classList.add("hidden");
-      storeSection.classList.remove("hidden");
-      userBar.classList.remove("hidden");
-      userEmailEl.textContent = user.email;
-      loadProducts();
-      loadMyOrders();
-    } else {
-      authSection.classList.remove("hidden");
-      storeSection.classList.add("hidden");
-      userBar.classList.add("hidden");
+    const authSection = document.getElementById("authSection");
+    const storeSection = document.getElementById("storeSection");
+    const userBar = document.getElementById("userBar");
+    const userLabel = document.getElementById("userLabel");
+    const authStatus = document.getElementById("authStatus");
+    const packagesList = document.getElementById("packagesList");
+    const packagesStatus = document.getElementById("packagesStatus");
+    const selectedPkgText = document.getElementById("selectedPkgText");
+    const orderStatus = document.getElementById("orderStatus");
+
+    function setAuthMessage(msg, isSuccess = false) {
+      authStatus.textContent = msg;
+      authStatus.className = isSuccess ? "success-msg" : "error-msg";
     }
-  });
 
-  document.getElementById("google-btn").onclick = async () => {
-    authMsg.textContent = "";
-    try {
-      await signInWithPopup(auth, googleProvider);
-    } catch (e) {
-      authMsg.textContent = "Khalad Google Login: " + e.message;
+    function setOrderMessage(msg, isSuccess = false) {
+      orderStatus.textContent = msg;
+      orderStatus.className = isSuccess ? "success-msg" : "error-msg";
     }
-  };
 
-  document.getElementById("login-btn").onclick = async () => {
-    authMsg.textContent = "";
-    const email = document.getElementById("email-input").value.trim();
-    const pass = document.getElementById("password-input").value;
-    try {
-      await signInWithEmailAndPassword(auth, email, pass);
-    } catch (e) {
-      authMsg.textContent = "Email ama password waa khalad: " + e.message;
+    function renderPackages(items) {
+      packagesList.innerHTML = "";
+      items.forEach((pkg) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pkg-btn";
+        btn.innerHTML = `<span class="pkg-amount">${pkg.name}</span><span class="pkg-price">${pkg.price}</span>`;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pkg-btn").forEach((el) => el.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedPackage = pkg;
+          selectedPkgText.textContent = `Xirmada la doortay: ${pkg.name} (${pkg.price})`;
+          selectedPkgText.className = "success-msg";
+        });
+        packagesList.appendChild(btn);
+      });
     }
-  };
 
-  document.getElementById("register-btn").onclick = async () => {
-    authMsg.textContent = "";
-    const email = document.getElementById("email-input").value.trim();
-    const pass = document.getElementById("password-input").value;
-    try {
-      await createUserWithEmailAndPassword(auth, email, pass);
-    } catch (e) {
-      authMsg.textContent = "Khalad diiwaangelin: " + e.message;
+    async function loadPackages() {
+      packagesStatus.textContent = "Waa la soo dejinayaa xirmooyinka...";
+      try {
+        const snap = await getDocs(collection(db, "uc_packages"));
+        const docs = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          docs.push({
+            id: d.id,
+            name: data.name || data.uc || d.id,
+            price: data.price || ""
+          });
+        });
+
+        if (docs.length > 0) {
+          renderPackages(docs);
+          packagesStatus.textContent = "";
+        } else {
+          renderPackages(fallbackPackages);
+          packagesStatus.textContent = "Waxaa muuqda liiska xirmooyinka.";
+        }
+      } catch (err) {
+        renderPackages(fallbackPackages);
+        packagesStatus.textContent =
+          "Xirmooyinka tusaalaha ah ayaa la soo bandhigay (hubi Firestore Rules si xogta database-ka loo akhriyo).";
+      }
     }
-  };
 
-  document.getElementById("logout-btn").onclick = () => signOut(auth);
+    // Google Sign-In
+    document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+      setAuthMessage("");
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        setAuthMessage("Khalad Google login: " + err.message);
+      }
+    });
 
-  async function loadProducts() {
-    const grid = document.getElementById("products-grid");
-    const status = document.getElementById("products-status");
-    try {
-      const q = query(collection(db, "products"), orderBy("ucAmount", "asc"));
-      const snap = await getDocs(q);
-      grid.innerHTML = "";
-      if (snap.empty) {
-        status.textContent = "Weli wax xirmo ah laguma darin products.";
+    // Email Sign-In
+    document.getElementById("emailLoginBtn").addEventListener("click", async () => {
+      setAuthMessage("");
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      if (!email || !password) {
+        setAuthMessage("Fadlan geli email-ka iyo password-ka.");
         return;
       }
-      status.style.display = "none";
-      snap.forEach((docSnap) => {
-        const data = docSnap.data();
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="uc-amount">${data.ucAmount} UC</div>
-          <div class="price">$${Number(data.price).toFixed(2)}</div>
-        `;
-        card.onclick = () => {
-          document.querySelectorAll(".card").forEach(c => c.classList.remove("selected"));
-          card.classList.add("selected");
-          selectedProduct = { id: docSnap.id, ...data };
-          document.getElementById("selected-summary").textContent =
-            `Waxaad dooratay: ${data.ucAmount} UC — Qiimaha: $${Number(data.price).toFixed(2)}`;
-        };
-        grid.appendChild(card);
-      });
-    } catch (e) {
-      status.textContent = "Khalad soo dejinta xirmooyinka: " + e.message;
-    }
-  }
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        setAuthMessage("Khalad soo gelid: " + err.message);
+      }
+    });
 
-  document.getElementById("order-btn").onclick = async () => {
-    const orderMsg = document.getElementById("order-msg");
-    const playerId = document.getElementById("player-id").value.trim();
-    const paymentMethod = document.getElementById("payment-method").value;
-    const senderPhone = document.getElementById("sender-phone").value.trim();
-
-    if (!selectedProduct) {
-      orderMsg.className = "err";
-      orderMsg.textContent = "Fadlan marka hore dooro xirmo UC ah.";
-      return;
-    }
-    if (!playerId || !senderPhone) {
-      orderMsg.className = "err";
-      orderMsg.textContent = "Fadlan buuxi Player ID iyo lambarka lacagta laga soo diray.";
-      return;
-    }
-
-    try {
-      orderMsg.className = "msg";
-      orderMsg.textContent = "Dalabkaaga waa la dirayaa...";
-      await addDoc(collection(db, "orders"), {
-        userId: currentUser.uid,
-        userEmail: currentUser.email,
-        playerId: playerId,
-        ucAmount: Number(selectedProduct.ucAmount),
-        price: Number(selectedProduct.price),
-        paymentMethod: paymentMethod,
-        senderPhone: senderPhone,
-        status: "pending",
-        createdAt: serverTimestamp()
-      });
-
-      orderMsg.textContent = "Mahadsanid! Dalabkaaga si guul leh ayaa loo diiwaangeliyay.";
-      document.getElementById("player-id").value = "";
-      document.getElementById("sender-phone").value = "";
-      loadMyOrders();
-    } catch (e) {
-      orderMsg.className = "err";
-      orderMsg.textContent = "Khalad ayaa dhacay: " + e.message;
-    }
-  };
-
-  async function loadMyOrders() {
-    const listEl = document.getElementById("my-orders-list");
-    try {
-      const q = query(collection(db, "orders"), where("userId", "==", currentUser.uid));
-      const snap = await getDocs(q);
-      if (snap.empty) {
-        listEl.textContent = "Weli wax dalab ah ma aadan samayn.";
+    // Email Sign-Up
+    document.getElementById("emailSignupBtn").addEventListener("click", async () => {
+      setAuthMessage("");
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      if (!email || password.length < 6) {
+        setAuthMessage("Fadlan geli email sax ah iyo password ka kooban ugu yaraan 6 xaraf.");
         return;
       }
-      listEl.innerHTML = "";
-      snap.forEach((docSnap) => {
-        const o = docSnap.data();
-        const div = document.createElement("div");
-        div.className = "order-item";
-        div.innerHTML = `
-          <div>
-            <strong>${o.ucAmount} UC</strong> ($${Number(o.price).toFixed(2)})<br>
-            <small>Player ID: ${o.playerId} | ${o.paymentMethod}: ${o.senderPhone}</small>
-          </div>
-          <span class="badge ${o.status === 'completed' ? 'completed' : 'pending'}">${o.status}</span>
-        `;
-        listEl.appendChild(div);
-      });
-    } catch (e) {
-      listEl.textContent = "Khalad akhrinta dalabyada: " + e.message;
-    }
-  }
-</script>
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        setAuthMessage("Khalad diiwaangelin: " + err.message);
+      }
+    });
 
+    // Phone / OTP
+    function setupRecaptcha() {
+      if (!window.recaptchaVerifier) {
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+          size: "normal"
+        });
+      }
+    }
+
+    document.getElementById("sendOtpBtn").addEventListener("click", async () => {
+      setAuthMessage("");
+      const phone = document.getElementById("phoneInput").value.trim();
+      if (!phone.startsWith("+") || phone.length < 8) {
+        setAuthMessage("Fadlan lambarka ku bilow furaha dalka sida +252634000000.");
+        return;
+      }
+      try {
+        setupRecaptcha();
+        confirmationResultObj = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+        document.getElementById("otpBox").classList.remove("hidden");
+        setAuthMessage("Koodkii xaqiijinta waa la diray. Fadlan hoos ku qor.", true);
+      } catch (err) {
+        setAuthMessage("Khalad dirista SMS-ka: " + err.message);
+      }
+    });
+
+    document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
+      setAuthMessage("");
+      const code = document.getElementById("otpInput").value.trim();
+      if (!confirmationResultObj || !code) {
+        setAuthMessage("Fadlan geli koodka xaqiijinta.");
+        return;
+      }
+      try {
+        await confirmationResultObj.confirm(code);
+      } catch (err) {
+        setAuthMessage("Koodku waa khalad: " + err.message);
+      }
+    });
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    // Submit Order
+    document.getElementById("submitOrderBtn").addEventListener("click", async () => {
+      setOrderMessage("");
+      const user = auth.currentUser;
+      const playerId = document.getElementById("playerIdInput").value.trim();
+      const paymentMethod = document.getElementById("paymentMethodSelect").value;
+      const payerPhone = document.getElementById("payerPhoneInput").value.trim();
+
+      if (!user) {
+        setOrderMessage("Fadlan marka hore soo gal akoonkaaga.");
+        return;
+      }
+      if (!selectedPackage) {
+        setOrderMessage("Fadlan dooro xirmo UC ah.");
+        return;
+      }
+      if (!playerId) {
+        setOrderMessage("Fadlan geli PUBG Player ID.");
+        return;
+      }
+      if (!payerPhone) {
+        setOrderMessage("Fadlan geli lambarka aad lacagta ka dirtay.");
+        return;
+      }
+
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Waa la dirayaa...";
+
+      try {
+        await addDoc(collection(db, "orders"), {
+          userId: user.uid,
+          userContact: user.email || user.phoneNumber || "",
+          packageId: selectedPackage.id,
+          packageName: selectedPackage.name,
+          price: selectedPackage.price,
+          playerId,
+          paymentMethod,
+          payerPhone,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+
+        setOrderMessage(
+          `Dalabkaagii (${selectedPackage.name} -> ID: ${playerId}) waa la diiwaangeliyay!`,
+          true
+        );
+        document.getElementById("playerIdInput").value = "";
+        document.getElementById("payerPhoneInput").value = "";
+      } catch (err) {
+        setOrderMessage("Khalad dirista dalabka: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Dir Dalabka UC";
+      }
+    });
+
+    // Auth Listener
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authSection.classList.add("hidden");
+        storeSection.classList.remove("hidden");
+        userBar.classList.remove("hidden");
+        userLabel.textContent = user.email || user.phoneNumber || "Isticmaale";
+        loadPackages();
+      } else {
+        authSection.classList.remove("hidden");
+        storeSection.classList.add("hidden");
+        userBar.classList.add("hidden");
+        userLabel.textContent = "";
+      }
+    });
+  </script>
 </body>
 </html>
+
 
